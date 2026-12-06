@@ -31,9 +31,15 @@ export default function Navbar() {
           </Link>
           <Link
             href="/product"
-            className="border-b border-[#a84f32] pb-1 text-[#a84f32] transition hover:text-[#74341f]"
+            className="text-[#756b5e] transition hover:text-[#30291f]"
           >
             Produk
+          </Link>
+          <Link
+            href="/check-out"
+            className="border-b border-[#a84f32] pb-1 text-[#a84f32] transition hover:text-[#74341f]"
+          >
+            Checkout
           </Link>
         </div>
       </nav>
