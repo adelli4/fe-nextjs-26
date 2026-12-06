@@ -7,6 +7,7 @@ export default function Navbar() {
         aria-label="Navigasi utama"
         className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 sm:px-8"
       >
+        {/* Judul aplikasi juga mengarahkan pengguna kembali ke beranda. */}
         <Link href="/" className="group flex items-center gap-3">
           <span className="flex size-10 items-center justify-center rounded-full border border-[#30291f] font-display text-lg text-[#30291f] transition group-hover:bg-[#30291f] group-hover:text-[#f5f1e8]">
             t.
@@ -20,7 +21,7 @@ export default function Navbar() {
             </span>
           </span>
         </Link>
-        {/* Tautan ini mengarahkan pengguna ke beranda dan katalog produk. */}
+        {/* Dua tautan statis ini membuka beranda dan katalog produk. */}
         <div className="flex items-center gap-5 text-xs font-semibold tracking-wide sm:gap-8 sm:text-sm">
           <Link
             href="/"
