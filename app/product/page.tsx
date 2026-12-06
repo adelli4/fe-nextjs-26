@@ -23,12 +23,20 @@ export default function ProductPage() {
                 Temukan bahan pilihan untuk ritual kecil dan hidangan rumahan.
               </p>
             </div>
-            <Link
-              href="/"
-              className="w-fit border-b border-[#30291f]/30 pb-1 text-xs font-semibold text-[#756b5e] transition hover:border-[#a84f32] hover:text-[#a84f32]"
-            >
-              ← Kembali ke beranda
-            </Link>
+            <div className="flex flex-wrap gap-5">
+              <Link
+                href="/"
+                className="w-fit border-b border-[#30291f]/30 pb-1 text-xs font-semibold text-[#756b5e] transition hover:border-[#a84f32] hover:text-[#a84f32]"
+              >
+                ← Kembali ke beranda
+              </Link>
+              <Link
+                href="/check-out"
+                className="w-fit border-b border-[#a84f32] pb-1 text-xs font-semibold text-[#a84f32] transition hover:text-[#74341f]"
+              >
+                Lanjut ke checkout →
+              </Link>
+            </div>
           </div>
           <p className="mt-7 text-[10px] font-semibold tracking-[0.16em] text-[#827465]">
             {products.length} PRODUK · DIPILIH DENGAN SEKSAMA
