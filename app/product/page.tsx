@@ -1,7 +1,9 @@
 import Navbar from "../components/Navbar";
-import ProductCard from "../components/ProductCard";
+import ProductCategorySection from "../components/ProductCategorySection";
 import { products } from "../data/products";
 import Link from "next/link";
+
+const categories = [...new Set(products.map((product) => product.category))];
 
 export default function ProductPage() {
   return (
@@ -32,15 +34,15 @@ export default function ProductPage() {
             {products.length} PRODUK · DIPILIH DENGAN SEKSAMA
           </p>
         </section>
-        <section className="grid gap-x-5 gap-y-10 py-10 sm:grid-cols-2 sm:py-12 lg:grid-cols-3">
-          {products.map((p) => (
-            <ProductCard
-              key={p.id}
-              name={p.name}
-              category={p.category}
-              price={p.price}
-              stock={p.stock}
-              description={p.description}
+        <section className="mt-8 pb-10 sm:pb-14">
+          {categories.map((category, index) => (
+            <ProductCategorySection
+              key={category}
+              category={category}
+              number={index + 1}
+              products={products.filter(
+                (product) => product.category === category,
+              )}
             />
           ))}
         </section>
