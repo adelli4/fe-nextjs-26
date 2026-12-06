@@ -6,3 +6,5 @@ export default function page() {
     <ProductCard name="Kopi Arabika" price={45000} stock={20} />
   )
 }
+
+
