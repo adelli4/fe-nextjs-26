@@ -1,4 +1,4 @@
-import Navbar from "./components/Navbar";
+import Navbar from "./components/NavBar";
 import Link from "next/link";
 import Image from "next/image";
 import ProductCategorySection from "./components/ProductCategorySection";
@@ -15,7 +15,7 @@ const categoryShowcase = categories.map((category, index) => ({
 export default function Home() {
   return (
     <>
-      {/* Navbar dipasang di halaman utama sesuai ketentuan tugas. */}
+      {/* Navbar dipasang di halaman utama dengan mengimpor komponen Navbar. */}
       <Navbar />
       <main className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <section className="grid gap-8 border-b border-[#30291f]/15 py-10 sm:py-14 lg:grid-cols-[1fr_0.9fr] lg:items-center lg:gap-16 lg:py-20">
