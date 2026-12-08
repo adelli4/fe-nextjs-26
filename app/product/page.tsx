@@ -1,4 +1,4 @@
-import Navbar from "../components/Navbar";
+import Navbar from "../components/NavBar";
 import ProductCategorySection from "../components/ProductCategorySection";
 import { products } from "../data/products";
 import Link from "next/link";
