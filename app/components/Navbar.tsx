@@ -1,6 +1,17 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const activeLinkClass =
+    "border-b border-[#a84f32] pb-1 text-[#a84f32] transition hover:text-[#74341f]";
+  const inactiveLinkClass =
+    "border-b border-transparent pb-1 text-[#756b5e] transition hover:border-[#a84f32] hover:text-[#a84f32]";
+  const isProductPage =
+    pathname === "/product" || pathname.startsWith("/product/");
+
   return (
     <header className="border-b border-[#33291d]/10 bg-[#f5f1e8]">
       <nav
@@ -25,20 +36,26 @@ export default function Navbar() {
         <div className="flex items-center gap-5 text-xs font-semibold tracking-wide sm:gap-8 sm:text-sm">
           <Link
             href="/"
-            className="text-[#756b5e] transition hover:text-[#30291f]"
+            aria-current={pathname === "/" ? "page" : undefined}
+            className={
+              pathname === "/" ? activeLinkClass : inactiveLinkClass
+            }
           >
             Beranda
           </Link>
           <Link
             href="/product"
-            className="text-[#756b5e] transition hover:text-[#30291f]"
+            aria-current={isProductPage ? "page" : undefined}
+            className={isProductPage ? activeLinkClass : inactiveLinkClass}
           >
             Produk
           </Link>
-          {/* halaman checkout */}
           <Link
             href="/check-out"
-            className="border-b border-[#a84f32] pb-1 text-[#a84f32] transition hover:text-[#74341f]"
+            aria-current={pathname === "/check-out" ? "page" : undefined}
+            className={
+              pathname === "/check-out" ? activeLinkClass : inactiveLinkClass
+            }
           >
             Checkout
           </Link>
