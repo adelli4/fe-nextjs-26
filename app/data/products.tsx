@@ -1,7 +1,7 @@
 export type Product = {
   id: number;
   name: string;
-  // Kategori menjadi label kecil pada setiap kartu produk.
+  // Kategori produk digunakan sebagai label pada kartu.
   category: string;
   price: number;
   stock: number;
