@@ -2,10 +2,12 @@ import Navbar from "./components/NavBar";
 import Link from "next/link";
 import Image from "next/image";
 import ProductCategorySection from "./components/ProductCategorySection";
-import { products } from "./data/products";
+import { getProductCategory, products } from "./data/products";
 import { categoryPhotos } from "./data/categoryPhotos";
 
-const categories = [...new Set(products.map((product) => product.category))];
+const categories = [
+  ...new Set(products.map((product) => getProductCategory(product))),
+];
 const categoryShowcase = categories.map((category, index) => ({
   category,
   number: index + 1,
@@ -121,7 +123,7 @@ export default function Home() {
                 category={category}
                 number={index + 1}
                 products={products.filter(
-                  (product) => product.category === category,
+                  (product) => getProductCategory(product) === category,
                 )}
               />
             ))}
