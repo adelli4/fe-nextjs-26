@@ -1,5 +1,11 @@
 import ProductCard from "./ProductCard";
-import type { Product } from "../data/products";
+import {
+  getProductCategory,
+  getProductName,
+  getProductPrice,
+  getProductStock,
+  type Product,
+} from "../data/products";
 
 type ProductCategorySectionProps = {
   category: string;
@@ -43,11 +49,11 @@ export default function ProductCategorySection({
           <ProductCard
             key={product.id}
             id={product.id}
-            name={product.name}
-            category={product.category}
+            name={getProductName(product)}
+            category={getProductCategory(product)}
             number={product.id}
-            price={product.price}
-            stock={product.stock}
+            price={getProductPrice(product)}
+            stock={getProductStock(product)}
             description={product.description}
           />
         ))}
