@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Jam from "./Jam";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -10,7 +11,10 @@ export default function Navbar() {
   const inactiveLinkClass =
     "border-b border-transparent pb-1 text-[#756b5e] transition hover:border-[#a84f32] hover:text-[#a84f32]";
   const isProductPage =
-    pathname === "/product" || pathname.startsWith("/product/");
+    pathname === "/produk" ||
+    pathname === "/product" ||
+    pathname.startsWith("/product/") ||
+    pathname.startsWith("/produk/");
 
   return (
     <header className="border-b border-[#33291d]/10 bg-[#f5f1e8]">
@@ -44,7 +48,7 @@ export default function Navbar() {
             Beranda
           </Link>
           <Link
-            href="/product"
+            href="/produk"
             aria-current={isProductPage ? "page" : undefined}
             className={isProductPage ? activeLinkClass : inactiveLinkClass}
           >
@@ -59,6 +63,7 @@ export default function Navbar() {
           >
             Checkout
           </Link>
+          <Jam />
         </div>
       </nav>
     </header>
