@@ -3,7 +3,14 @@
 import Link from "next/link";
 import { useState } from "react";
 import Navbar from "../components/NavBar";
-import { products } from "../data/products";
+import BackButton from "../components/BackButton";
+import {
+  getProductCategory,
+  getProductName,
+  getProductPrice,
+  getProductStock,
+  products,
+} from "../data/products";
 
 const formatRupiah = (value: number) =>
   `Rp ${value.toLocaleString("id-ID")}`;
@@ -30,7 +37,10 @@ export default function CheckoutPage() {
       const nextQuantity = (current[productId] ?? 1) + amount;
       return {
         ...current,
-        [productId]: Math.max(1, Math.min(product.stock, nextQuantity)),
+        [productId]: Math.max(
+          1,
+          Math.min(getProductStock(product), nextQuantity),
+        ),
       };
     });
   };
@@ -48,7 +58,8 @@ export default function CheckoutPage() {
   );
   const subtotal = activeProducts.reduce(
     (total, product) =>
-      total + product.price * (quantities[product.id] ?? 1),
+      total +
+      getProductPrice(product) * (quantities[product.id] ?? 1),
     0,
   );
   const shippingCost = subtotal > 0 ? 12000 : 0;
@@ -73,12 +84,7 @@ export default function CheckoutPage() {
               Selesaikan <span className="text-[#a84f32]">pesanan.</span>
             </h1>
           </div>
-          <Link
-            href="/product"
-            className="w-fit border-b border-[#30291f]/30 pb-1 text-xs font-semibold text-[#756b5e] transition hover:border-[#a84f32] hover:text-[#a84f32]"
-          >
-            ← Kembali ke produk
-          </Link>
+          <BackButton className="w-fit border-b border-[#30291f]/30 pb-1 text-xs font-semibold text-[#756b5e] transition hover:gap-3 hover:border-[#a84f32] hover:text-[#a84f32]" />
         </header>
 
         {isConfirmed ? (
@@ -138,13 +144,13 @@ export default function CheckoutPage() {
                         </span>
                         <div>
                         <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#827465]">
-                          {product.category}
+                          {getProductCategory(product)}
                         </p>
                         <h3 className="mt-1 font-display text-xl text-[#30291f]">
-                          {product.name}
+                          {getProductName(product)}
                         </h3>
                         <p className="mt-1 text-sm font-semibold text-[#a84f32]">
-                          {formatRupiah(product.price)}
+                          {formatRupiah(getProductPrice(product))}
                         </p>
                         </div>
                       </div>
@@ -153,7 +159,7 @@ export default function CheckoutPage() {
                         <div className="flex items-center overflow-hidden rounded-full border border-[#30291f]/20">
                           <button
                             type="button"
-                            aria-label={`Kurangi ${product.name}`}
+                            aria-label={`Kurangi ${getProductName(product)}`}
                             className="size-8 text-sm transition hover:bg-[#30291f] hover:text-white"
                             onClick={() => updateQuantity(product.id, -1)}
                           >
@@ -164,7 +170,7 @@ export default function CheckoutPage() {
                           </span>
                           <button
                             type="button"
-                            aria-label={`Tambah ${product.name}`}
+                            aria-label={`Tambah ${getProductName(product)}`}
                             className="size-8 text-sm transition hover:bg-[#30291f] hover:text-white"
                             onClick={() => updateQuantity(product.id, 1)}
                           >
