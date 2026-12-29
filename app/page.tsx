@@ -2,22 +2,38 @@ import Navbar from "./components/NavBar";
 import Link from "next/link";
 import Image from "next/image";
 import ProductCategorySection from "./components/ProductCategorySection";
-import { getProductCategory, products } from "./data/products";
+import {
+  getProductCategory,
+  type Paginated,
+  type Product,
+} from "./data/products";
 import { categoryPhotos } from "./data/categoryPhotos";
 
-const categories = [
-  ...new Set(products.map((product) => getProductCategory(product))),
-];
-const categoryShowcase = categories.map((category, index) => ({
-  category,
-  number: index + 1,
-  photo: categoryPhotos[category],
-}));
+// Mengambil data produk dari API Laravel. Fungsi ini dijalankan di peladen (server).
+async function getProducts(): Promise<Paginated<Product>> {
+  const res = await fetch(`${process.env.API_URL}/products`, {
+    cache: "no-store",
+    headers: { Accept: "application/json" },
+  });
+  if (!res.ok) throw new Error("Gagal memuat produk");
+  return res.json();
+}
 
-export default function Home() {
+export default async function Home() {
+  const { data: products } = await getProducts();
+
+  const categories = [
+    ...new Set(products.map((product) => getProductCategory(product))),
+  ];
+  const categoryShowcase = categories.map((category, index) => ({
+    category,
+    number: index + 1,
+    photo: categoryPhotos[category],
+  }));
+
   return (
     <>
-      {/* Navbar dipasang di halaman utama dengan mengimpor komponen Navbar. */}
+      {/* Bilah navigasi dipasang di halaman utama dengan mengimpor komponen Navbar. */}
       <Navbar />
       <main className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <section className="grid gap-8 border-b border-[#30291f]/15 py-10 sm:py-14 lg:grid-cols-[1fr_0.9fr] lg:items-center lg:gap-16 lg:py-20">
