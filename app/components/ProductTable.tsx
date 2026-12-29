@@ -16,12 +16,12 @@ import {
   type Product,
 } from "../data/products";
 
-type Props = {
+interface ProductTableProps {
   items: Product[];
   onDelete: (id: number) => void;
-};
+}
 
-export default function ProductTable({ items, onDelete }: Props) {
+export default function ProductTable({ items, onDelete }: ProductTableProps) {
   // Komponen tabel hanya menampilkan data dan meneruskan aksi hapus ke induk.
   return (
     <Table size="small" aria-label="Tabel produk">

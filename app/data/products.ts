@@ -1,23 +1,9 @@
-export type Category = {
-  id: number;
-  nama: string;
-};
+import type { Category, Product } from "../../services/data-types/product-type";
+
+export type { Category, Product };
 
 // Tipe mendukung respons Laravel (nama/harga/stok) sekaligus data
 // lokal lama proyek (name/price/stock), sehingga fitur lama tidak rusak.
-export type Product = {
-  id: number;
-  nama?: string;
-  name?: string;
-  harga?: number;
-  price?: number;
-  stok?: number;
-  stock?: number;
-  harga_format?: string;
-  category?: Category | string | null;
-  description?: string;
-};
-
 export type Paginated<T> = {
   // data berisi daftar produk pada halaman yang sedang aktif.
   data: T[];

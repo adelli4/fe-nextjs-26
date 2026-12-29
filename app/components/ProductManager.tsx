@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type SubmitEvent } from "react";
 import {
   Alert,
   Button,
@@ -53,8 +53,11 @@ export default function ProductManager({
     );
   };
 
+  // Pencarian lokal: nama produk di-lowercase supaya tidak case-sensitive,
+  // keyword di-trim agar spasi di ujung tidak membuat hasil kosong.
+  const trimmedKeyword = keyword.trim().toLowerCase();
   const searchedItems = items.filter((product) =>
-    getProductName(product).toLowerCase().includes(keyword.toLowerCase()),
+    getProductName(product).toLowerCase().includes(trimmedKeyword),
   );
   const visibleItems = onlyAvailable
     ? searchedItems.filter((product) => getProductStock(product) > 0)
@@ -99,7 +102,7 @@ export default function ProductManager({
     }
   };
 
-  const cari = (event: FormEvent<HTMLFormElement>) => {
+  const cari = (event: SubmitEvent<HTMLFormElement>) => {
     // preventDefault dicegah pada halaman submit oleh handler form.
     event.preventDefault();
     void fetchProducts(1, keyword);
@@ -155,6 +158,13 @@ export default function ProductManager({
         <Alert severity="error" className="mt-4">
           {error}
         </Alert>
+      )}
+
+      {trimmedKeyword !== "" && (
+        <p className="mt-4 text-xs text-[#756b5e]">
+          Menampilkan {visibleItems.length} dari {items.length} produk untuk
+          pencarian &ldquo;{keyword.trim()}&rdquo;.
+        </p>
       )}
 
       <div className="mt-4 overflow-x-auto">
