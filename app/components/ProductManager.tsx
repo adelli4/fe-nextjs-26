@@ -26,7 +26,7 @@ export default function ProductManager({
   initial: Product[];
   apiError?: string | null;
 }) {
-  // State items dipusatkan di induk karena form dan tabel sama-sama memakai data.
+  // State items dipusatkan di induk karena formulir dan tabel memakai data yang sama.
   const [items, setItems] = useState<Product[]>(initial);
   const [keyword, setKeyword] = useState("");
   const [onlyAvailable, setOnlyAvailable] = useState(false);
@@ -53,8 +53,8 @@ export default function ProductManager({
     );
   };
 
-  // Pencarian lokal: nama produk di-lowercase supaya tidak case-sensitive,
-  // keyword di-trim agar spasi di ujung tidak membuat hasil kosong.
+  // Pencarian lokal: nama produk diubah ke huruf kecil agar tidak peka huruf besar-kecil,
+  // dan spasi di ujung kata kunci dihapus agar hasilnya tidak kosong.
   const trimmedKeyword = keyword.trim().toLowerCase();
   const searchedItems = items.filter((product) =>
     getProductName(product).toLowerCase().includes(trimmedKeyword),
@@ -63,15 +63,16 @@ export default function ProductManager({
     ? searchedItems.filter((product) => getProductStock(product) > 0)
     : searchedItems;
 
-  // Total nilai persediaan dihitung dari seluruh produk menggunakan reduce.
+  // Total nilai persediaan dihitung dari produk yang sedang dimuat menggunakan reduce.
   const stockValue = items.reduce(
     (total, product) =>
       total + getProductPrice(product) * getProductStock(product),
     0,
   );
 
+  // Dipakai oleh tombol Sebelumnya dan Berikutnya.
   const fetchProducts = async (page = 1, search = keyword) => {
-    // NEXT_PUBLIC_API_URL digunakan karena fetch dijalankan di browser.
+    // NEXT_PUBLIC_API_URL digunakan karena fetch dijalankan di peramban.
     const baseUrl = process.env.NEXT_PUBLIC_API_URL;
     if (!baseUrl) {
       setError("NEXT_PUBLIC_API_URL belum dikonfigurasi.");
@@ -102,10 +103,33 @@ export default function ProductManager({
     }
   };
 
-  const cari = (event: SubmitEvent<HTMLFormElement>) => {
-    // preventDefault dicegah pada halaman submit oleh handler form.
-    event.preventDefault();
-    void fetchProducts(1, keyword);
+  // Pencarian dipicu saat formulir dikirim.
+  const cari = async (e: SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const base = process.env.NEXT_PUBLIC_API_URL;
+    if (!base) {
+      setError("NEXT_PUBLIC_API_URL belum dikonfigurasi.");
+      return;
+    }
+
+    setLoading(true);
+    setError(null);
+    try {
+      const q = encodeURIComponent(keyword);
+      const res = await fetch(`${base}/products?search=${q}`, {
+        headers: { Accept: "application/json" },
+      });
+      if (!res.ok) throw new Error("Gagal");
+      const json: Paginated<Product> = await res.json();
+      setItems(json.data);
+      setCurrentPage(json.meta.current_page);
+      setLastPage(json.meta.last_page);
+    } catch {
+      setError("Gagal memuat data. Coba lagi.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
